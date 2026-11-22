@@ -16,17 +16,11 @@ const map = L.map('map', {
   crs, minZoom: 0, maxZoom: 8, zoomSnap: 0.25, attributionControl: true,
   maxBounds: tileBounds.pad(0.1), maxBoundsViscosity: 0.8,
 });
-// Kartenstile: „In-Game“ (yanis, HD-Universe-Look), „Atlas“ (dupzor, farbiges Terrain), „Day“ (gtadb, offizielle Karte)
-const STYLES = { ingame: 'tiles/yanis', atlas: 'tiles/base', day: 'tiles/day' };
-const NATIVE = { ingame: 6, atlas: 6, day: 6 }; // höchste vorhandene Kachel-Zoomstufe je Stil
-let style = (() => { try { return JSON.parse(localStorage.getItem('mapStyle')); } catch { return null; } })();
-if (!STYLES[style]) style = 'ingame';
-const base = L.tileLayer(`${STYLES[style]}/{z}/{z},{y},{x}.jpg`, {
-  tileSize: 1024, maxNativeZoom: NATIVE[style], minZoom: 0, maxZoom: 8, noWrap: true, bounds: tileBounds,
+const base = L.tileLayer('tiles/day/{z}/{z},{y},{x}.jpg', {
+  tileSize: 1024, maxNativeZoom: 6, minZoom: 0, maxZoom: 8, noWrap: true, bounds: tileBounds,
   attribution: '<a href="https://gtadb.org">gtadb.org</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
 }).addTo(map);
 map.attributionControl.setPrefix(false);
-document.body.dataset.style = style;
 map.fitBounds([[-7000, -9000], [11000, 3500]]);
 
 // ---------- Zustand ----------
@@ -44,7 +38,7 @@ const I18N = {
     'cat.weapon': 'Waffen', 'cat.vehicle': 'Fahrzeuge', 'cat.activity': 'Aktivitäten', 'cat.shop': 'Shops',
     'cert.confirmed': 'Bestätigt', 'cert.likely': 'Wahrscheinlich', 'cert.speculation': 'Spekulation',
     search: 'Leonida durchsuchen …', 'aria.filter': 'Fortschritt & Filter', 'aria.info': 'Info', 'aria.quick': 'Kategorien',
-    'aria.style': 'Kartenstil wechseln', 'aria.zin': 'Hineinzoomen', 'aria.zout': 'Herauszoomen', 'aria.home': 'Ganze Karte',
+    'aria.zin': 'Hineinzoomen', 'aria.zout': 'Herauszoomen', 'aria.home': 'Ganze Karte',
     markers: 'Markierungen', showAll: 'Alle zeigen', hideAll: 'Alle verbergen', show: 'Anzeigen', hide: 'Ausblenden', complete: 'Erledigt', incomplete: 'Offen', allMarkers: 'Alle Marker', heatmaps: 'Heatmaps',
     heatText: 'Zeigt, wo sich Einträge einer Kategorie häufen.',
     progress: 'Fortschritt', found: '{n} gefunden', hideFound: 'Gefundene ausblenden', language: 'Sprache',
@@ -71,7 +65,7 @@ const I18N = {
     'i.o4': 'Aktivitäten u. a.: Fallschirmspringen, Wrestling, Basketball, Kajak, Tauchen', 'i.o5': 'Release: 19.11.2026 (PS5, Xbox Series X|S)',
     'i.tips': 'Tipps', 'i.tip': 'Lange auf die Karte drücken (bzw. Rechtsklick): Koordinate kopieren, <b>eigene Notiz</b> setzen oder <b>Entfernung messen</b>.',
     'i.later': 'Missionen, Collectibles, Waffen- und Fahrzeug-Spawns werden erst nach Release verifiziert und eingetragen.',
-    'i.credits': 'Kartenkacheln &amp; einige Orte: gta6map.github.io (Public Domain).<br>Orte/Vorbilder: <a href="https://gtadb.org">gtadb.org</a> and all contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (konvertiert).<br>Kartenstil „Day“: GTA VI Map Tiles (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) – <a href="https://map.gtadb.org">map.gtadb.org</a>, Kartenbild © Rockstar Games.<br>Symbole: <a href="https://pictogrammers.com/library/mdi/">Material Design Icons</a> (Apache 2.0).',
+    'i.credits': 'Einige Orte: gta6map.github.io (Public Domain).<br>Orte/Vorbilder: <a href="https://gtadb.org">gtadb.org</a> and all contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (konvertiert).<br>Karte: GTA VI Map Tiles (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) – <a href="https://map.gtadb.org">map.gtadb.org</a>, Kartenbild © Rockstar Games.<br>Symbole: <a href="https://pictogrammers.com/library/mdi/">Material Design Icons</a> (Apache 2.0).',
     // Tags (gtadb-Typen); fehlende bleiben englisch
     'tag.enterable': 'betretbar', 'tag.residential': 'Wohngebiet', 'tag.unconfirmed': 'unbestätigt', 'tag.retail': 'Einzelhandel',
     'tag.transportation': 'Verkehr', 'tag.transport': 'Verkehr', 'tag.natural': 'Natur', 'tag.nature': 'Natur', 'tag.demolished': 'abgerissen',
@@ -94,7 +88,7 @@ const I18N = {
     'cat.weapon': 'Weapons', 'cat.vehicle': 'Vehicles', 'cat.activity': 'Activities', 'cat.shop': 'Shops',
     'cert.confirmed': 'Confirmed', 'cert.likely': 'Likely', 'cert.speculation': 'Speculation',
     search: 'Search Leonida …', 'aria.filter': 'Progress & filters', 'aria.info': 'Info', 'aria.quick': 'Categories',
-    'aria.style': 'Change map style', 'aria.zin': 'Zoom in', 'aria.zout': 'Zoom out', 'aria.home': 'Whole map',
+    'aria.zin': 'Zoom in', 'aria.zout': 'Zoom out', 'aria.home': 'Whole map',
     markers: 'Markers', showAll: 'Show all', hideAll: 'Hide all', show: 'Show', hide: 'Hide', complete: 'Complete', incomplete: 'Incomplete', allMarkers: 'All markers', heatmaps: 'Heatmaps',
     heatText: 'Shows where entries of a category cluster.',
     progress: 'Progress', found: '{n} found', hideFound: 'Hide found', language: 'Language',
@@ -121,7 +115,7 @@ const I18N = {
     'i.o4': 'Activities include: skydiving, wrestling, basketball, kayaking, diving', 'i.o5': 'Release: Nov 19, 2026 (PS5, Xbox Series X|S)',
     'i.tips': 'Tips', 'i.tip': 'Long-press the map (or right-click): copy the coordinate, add <b>your own note</b> or <b>measure a distance</b>.',
     'i.later': 'Missions, collectibles, weapon and vehicle spawns will only be verified and added after release.',
-    'i.credits': 'Map tiles &amp; some places: gta6map.github.io (Public Domain).<br>Places/models: <a href="https://gtadb.org">gtadb.org</a> and all contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (converted).<br>Map style “Day”: GTA VI Map Tiles (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) – <a href="https://map.gtadb.org">map.gtadb.org</a>, map image © Rockstar Games.<br>Icons: <a href="https://pictogrammers.com/library/mdi/">Material Design Icons</a> (Apache 2.0).',
+    'i.credits': 'Some places: gta6map.github.io (Public Domain).<br>Places/models: <a href="https://gtadb.org">gtadb.org</a> and all contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (converted).<br>Map: GTA VI Map Tiles (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) – <a href="https://map.gtadb.org">map.gtadb.org</a>, map image © Rockstar Games.<br>Icons: <a href="https://pictogrammers.com/library/mdi/">Material Design Icons</a> (Apache 2.0).',
   },
 };
 // Untertypen (Symbole): Schlüssel|Deutsch|Englisch
@@ -702,14 +696,7 @@ $('#lang').onclick = (e) => {
 };
 $('#z-in').onclick = () => map.zoomIn();
 $('#z-out').onclick = () => map.zoomOut();
-$('#z-style').onclick = () => {
-  const keys = Object.keys(STYLES);
-  style = keys[(keys.indexOf(style) + 1) % keys.length];
-  store.set('mapStyle', style);
-  document.body.dataset.style = style;
-  base.options.maxNativeZoom = NATIVE[style];
-  base.setUrl(`${STYLES[style]}/{z}/{z},{y},{x}.jpg`);
-};
+$('#z-style').onclick = $('#btn-filter').onclick;
 $('#z-home').onclick = () => map.flyToBounds([[-7000, -9000], [11000, 3500]], { duration: 0.6 });
 
 // Sheets per Wischen nach unten schließen
