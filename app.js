@@ -23,6 +23,34 @@ const base = L.tileLayer('tiles/day/{z}/{z},{y},{x}.jpg', {
 map.attributionControl.setPrefix(false);
 map.fitBounds([[-7000, -9000], [11000, 3500]]);
 
+// ---------- Ortsbeschriftung ----------
+// Stufe 0 = Regionen, 1 = Orte, 2 = Stadtteile; [Name, x, y]. Sichtbarkeit je Zoom per CSS (#map[data-lz]).
+const LABELS = [
+  ['Vice City', -1077, 66], ['Kelly County', -4977, 3567], ['Lummox County', -3137, 6994], ['Leonard County', -654, 3986],
+  ['Mariana County', -4900, -3500], ['Leonida Keys', -4874, -6720], ['Grassrivers', -2700, -4300], ['Lake Leonida', -2500, 4500],
+].map((l) => [0, ...l]).concat([
+  ['Vice Beach', 1683, 1131], ['Port Gellhorn', -6493, 3737], ['Key Lento', -2450, -5871], ['Hamlet', -2651, -3276],
+  ['Capri', -6873, 273], ['Ambrosia', -2839, 3874], ['Watson Bay', -5002, -3343], ['Waning Sands', 45, 4031],
+  ['Belville', -1439, 2930], ['VC International Airport', -2153, -610], ['Gloriana Key', 571, -1497], ['Port Vice City', 830, -498],
+  ['Dalton Island', 1710, -1373], ['Catalan Key', -214, -1890], ['Millport', -1040, 6489], ['Starfish Island', 795, 465],
+  ['Tequesta Key', -182, -1030], ['Gellhorn Int. Raceway', -6566, 2022], ['Bluegrass', -2514, -2423], ['Peregrine Bay', -1569, -3511],
+  ['Abismo Key', -5127, -7328], ['Moreau', -3885, 7907], ['Yorktown', -5641, 6879], ['Buckskin', -4133, 920],
+  ['Emerald Springs', -4299, 2353], ['Maroon Key', -4347, -6855],
+].map((l) => [1, ...l]), [
+  ['Ocean Beach', 1731, 740], ['Salton', -1419, -558], ['Downtown', -634, -156], ['Crosstown', -648, 1129],
+  ['Rockridge', -1255, 818], ['Southside', -1777, -2059], ['Peacock Bay', -1208, -1904], ['Stockyard', -398, 1723],
+  ['Tequesta', -901, -1134], ['Little Cuba', -1197, 69], ['La Perle', -1003, 1407], ['Balsero', -1791, 610],
+  ['Washington Beach', 1778, 2158], ['Allied Crystal', -2912, 3652], ['Bayside', -357, 994], ['Vice Decor District', -214, 2174],
+  ['Leaf Links', 381, 2421],
+].map((l) => [2, ...l]));
+map.createPane('labels').style.zIndex = 640; // über den Markern, aber nicht klickbar
+LABELS.forEach(([lv, n, x, y]) => L.marker([y, x], {
+  pane: 'labels', interactive: false, keyboard: false,
+  icon: L.divIcon({ className: 'maplbl lv' + lv, html: `<span>${n}</span>`, iconSize: null }),
+}).addTo(map));
+const setLz = () => { const z = map.getZoom(); map.getContainer().dataset.lz = z < 1.5 ? 0 : z < 3 ? 1 : z < 5.5 ? 2 : 3; };
+map.on('zoomend', setLz); setLz();
+
 // ---------- Zustand ----------
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },

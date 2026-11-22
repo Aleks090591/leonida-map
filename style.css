@@ -215,3 +215,14 @@ button.ghost { background: rgba(255,255,255,.06); }
 .hchip { padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,.04);
   color: var(--text); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
 .hchip.on { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.5); font-weight: 700; }
+
+/* Ortsbeschriftung: lz = Zoomstufe (0 weit … 3 nah) */
+.leaflet-labels-pane { pointer-events: none; }
+.maplbl { width: 0; height: 0; }
+.maplbl span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff;
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 0 3px #000, 0 1px 4px rgba(0,0,0,.8); }
+.maplbl.lv0 span { font-size: 13px; letter-spacing: .14em; }
+.maplbl.lv1 span { font-size: 10px; }
+.maplbl.lv2 span { font-size: 9px; font-weight: 600; opacity: .85; }
+#map[data-lz="0"] .lv1, #map[data-lz="0"] .lv2, #map[data-lz="1"] .lv2, #map[data-lz="3"] .lv0 { display: none; }
+#map[data-lz="2"] .lv0 { opacity: .5; }
